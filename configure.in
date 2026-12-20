@@ -128,8 +128,7 @@ dnl AC_CACHE_VAL(blt_cv_prog_cc, blt_cv_prog_cc=$CC)
 dnl AC_SUBST(CC)
 AC_PROG_CC
 AC_PROG_CPP
-
-AC_PROG_CPP
+AC_PROG_EGREP
 if test "x${GCC}" != "x" ; then
   blt_have_gcc="yes"
 else
@@ -352,7 +351,7 @@ if test "${blt_cv_found_dbl_epsilon}" = "no" ; then
   AC_TRY_RUN_WITH_OUTPUT([blt_cv_dbl_epsilon], [
 #include <stdio.h>
 #include <stdlib.h>
-main () {
+int main (void) {
     double e, u;
     /* 
      *	Check the smallest value such that 1.0 + x != 1.0.
