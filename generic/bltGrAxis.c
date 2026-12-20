@@ -804,13 +804,13 @@ StringToLoose(clientData, interp, tkwin, string, widgRec, offset)
 	if ((argv[i][0] == 'a') && (strcmp(argv[i], "always") == 0)) {
 	    values[i] = TICK_RANGE_ALWAYS_LOOSE;
 	} else {
-	    int bool;
+	    int boolValue;
 
-	    if (Tcl_GetBoolean(interp, argv[i], &bool) != TCL_OK) {
+	    if (Tcl_GetBoolean(interp, argv[i], &boolValue) != TCL_OK) {
 		Blt_Free(argv);
 		return TCL_ERROR;
 	    }
-	    values[i] = bool;
+	    values[i] = boolValue;
 	}
     }
     axisPtr->looseMin = axisPtr->looseMax = values[0];
@@ -4199,7 +4199,7 @@ Blt_VirtualAxisOp(graphPtr, interp, argc, argv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (graphPtr, argc, argv);
+    result = (*(int (*)(Graph *, int, char **))proc) (graphPtr, argc, argv);
     return result;
 }
 
@@ -4234,14 +4234,14 @@ Blt_AxisOp(graphPtr, margin, argc, argv)
  	argv[2] = (char *)(intptr_t)margin; /* Hack. Slide a reference to the margin in 
  				   * the argument list. Needed only for UseOp.
  				   */
- 	result = (*proc)(graphPtr, NULL, argc - 3, argv +3);
+ 	result = (*(int (*)(Graph *, Axis *, int, char **))proc)(graphPtr, NULL, argc - 3, argv +3);
      } else {
  	axisPtr = Blt_GetFirstAxis(graphPtr->margins[margin].axes);
  	if (axisPtr == NULL) {
  	    Tcl_AppendResult(graphPtr->interp, "bad axis", (char *)NULL);
  	    return TCL_ERROR;
  	}
- 	result = (*proc)(graphPtr, axisPtr, argc - 3, argv + 3);
+ 	result = (*(int (*)(Graph *, Axis *, int, char **))proc) (graphPtr, axisPtr, argc - 3, argv + 3);
     }
     return result;
 }

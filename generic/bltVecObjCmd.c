@@ -868,7 +868,7 @@ NotifyOp(vPtr, interp, objc, objv)
     Tcl_Obj *CONST *objv;
 {
     int option;
-    int bool;
+    int boolValue;
     char *string;
     enum optionIndices {
 	OPTION_ALWAYS, OPTION_NEVER, OPTION_WHENIDLE, 
@@ -920,8 +920,8 @@ NotifyOp(vPtr, interp, objc, objv)
 	}
 	break;
     case OPTION_PENDING:
-	bool = (vPtr->notifyFlags & NOTIFY_PENDING);
-	Tcl_SetObjResult(interp, Tcl_NewBooleanObj(bool));
+	boolValue = (vPtr->notifyFlags & NOTIFY_PENDING);
+	Tcl_SetObjResult(interp, Tcl_NewBooleanObj(boolValue));
 	break;
     case OPTION_CALLBACK:
         if (objc == 3) {
@@ -2992,7 +2992,7 @@ MatrixOp(vPtr, interp, objc, objv)
     if (proc == NULL) {
         return TCL_ERROR;
     }
-    return (*proc) (vPtr, interp, objc, objv);
+    return (*(int (*)(VectorObject *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (vPtr, interp, objc, objv);
     
     return result;
 }
@@ -3061,7 +3061,7 @@ Blt_VectorInstCmd(clientData, interp, objc, objv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    return (*proc) (vPtr, interp, objc, objv);
+    return (*(int (*)(VectorObject *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (vPtr, interp, objc, objv);
 }
 
 

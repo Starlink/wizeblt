@@ -1248,7 +1248,7 @@ ColumnOp(
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (cmdPtr, interp, objc, objv);
+    result = (*(int (*)(TupleCmd *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (cmdPtr, interp, objc, objv);
     return result;
 }
 
@@ -1306,11 +1306,11 @@ ExistsOp(
     Tcl_Obj *CONST *objv)
 {
     Blt_Tuple tuple;
-    int bool;
+    int boolValue;
     
-    bool = TRUE;
+    boolValue = TRUE;
     if (GetTuple(cmdPtr, objv[2], &tuple) != TCL_OK) {
-	bool = FALSE;
+	boolValue = FALSE;
     } else if (objc == 4) { 
 	Tcl_Obj *valueObjPtr;
 	char *key;
@@ -1318,11 +1318,11 @@ ExistsOp(
 	key = Tcl_GetString(objv[3]);
 	if (Blt_TupleGetValue((Tcl_Interp *)NULL, cmdPtr->table, tuple, 
 			     key, &valueObjPtr) != TCL_OK) {
-	    bool = FALSE;
+	    boolValue = FALSE;
 	}
-	bool = (valueObjPtr != NULL);
+	boolValue = (valueObjPtr != NULL);
     } 
-    Tcl_SetObjResult(interp, Tcl_NewBooleanObj(bool));
+    Tcl_SetObjResult(interp, Tcl_NewBooleanObj(boolValue));
     return TCL_OK;
 }
 
@@ -1686,7 +1686,7 @@ NotifyOp(
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (cmdPtr, interp, objc, objv);
+    result = (*(int (*)(TupleCmd *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (cmdPtr, interp, objc, objv);
     return result;
 }
 
@@ -1736,7 +1736,7 @@ SelectOp(
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (cmdPtr, interp, objc, objv);
+    result = (*(int (*)(TupleCmd *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (cmdPtr, interp, objc, objv);
     return result;
 }
 
@@ -2252,7 +2252,7 @@ TagOp(
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (cmdPtr, interp, objc, objv);
+    result = (*(int (*)(TupleCmd *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (cmdPtr, interp, objc, objv);
     return result;
 }
 
@@ -2543,7 +2543,7 @@ TraceOp(
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (cmdPtr, interp, objc, objv);
+    result = (*(int (*)(TupleCmd *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (cmdPtr, interp, objc, objv);
     return result;
 }
 
@@ -2674,7 +2674,7 @@ TupleInstObjCmd(
 	return TCL_ERROR;
     }
     Tcl_Preserve(cmdPtr);
-    result = (*proc) (cmdPtr, interp, objc, objv);
+    result = (*(int (*)(TupleCmd *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (cmdPtr, interp, objc, objv);
     Tcl_Release(cmdPtr);
     return result;
 }
@@ -2959,7 +2959,7 @@ TupleObjCmd(
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    return (*proc) (clientData, interp, objc, objv);
+    return (*(int (*)(ClientData, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (clientData, interp, objc, objv);
 }
 
 /*

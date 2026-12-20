@@ -1156,16 +1156,16 @@ GetDragResult(interp, string)
     char *string;
 {
     char c;
-    int bool;
+    int boolValue;
 
     c = string[0];
     if ((c == 'c') && (strcmp(string, "cancel") == 0)) {
 	return DROP_CANCEL;
-    } else if (Tcl_GetBoolean(interp, string, &bool) != TCL_OK) {
+    } else if (Tcl_GetBoolean(interp, string, &boolValue) != TCL_OK) {
 	Tcl_BackgroundError(interp);
 	return DROP_CANCEL;
     }
-    return bool;
+    return boolValue;
 }
 
 static void
@@ -4589,7 +4589,7 @@ TokenOp(clientData, interp, argc, argv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (clientData, interp, argc, argv);
+    result = (*(int (*)(ClientData, Tcl_Interp *, int, char **))proc) (clientData, interp, argc, argv);
     return result;
 }
 
@@ -4639,7 +4639,7 @@ DndCmd(clientData, interp, argc, argv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (clientData, interp, argc, argv);
+    result = (*(int (*)(ClientData, Tcl_Interp *, int, char **))proc) (clientData, interp, argc, argv);
     return result;
 }
 

@@ -2341,7 +2341,7 @@ ButtonOp(tvPtr, interp, objc, objv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (tvPtr, interp, objc, objv);
+    result = (*(int (*)(TreeView *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (tvPtr, interp, objc, objv);
     return result;
 }
 
@@ -2921,14 +2921,14 @@ EntryIsBeforeOp(tvPtr, interp, objc, objv)
     Tcl_Obj *CONST *objv;
 {
     TreeViewEntry *e1Ptr, *e2Ptr;
-    int bool;
+    int boolValue;
 
     if ((Blt_TreeViewGetEntry(tvPtr, objv[3], &e1Ptr) != TCL_OK) ||
 	(Blt_TreeViewGetEntry(tvPtr, objv[4], &e2Ptr) != TCL_OK)) {
 	return TCL_ERROR;
     }
-    bool = Blt_TreeIsBefore(e1Ptr->node, e2Ptr->node);
-    Tcl_SetObjResult(interp, Tcl_NewBooleanObj(bool));
+    boolValue = Blt_TreeIsBefore(e1Ptr->node, e2Ptr->node);
+    Tcl_SetObjResult(interp, Tcl_NewBooleanObj(boolValue));
     return TCL_OK;
 }
 
@@ -2948,13 +2948,13 @@ EntryIsHiddenOp(tvPtr, interp, objc, objv)
     Tcl_Obj *CONST *objv;
 {
     TreeViewEntry *entryPtr;
-    int bool;
+    int boolValue;
 
     if (Blt_TreeViewGetEntry(tvPtr, objv[3], &entryPtr) != TCL_OK) {
 	return TCL_ERROR;
     }
-    bool = (entryPtr->flags & ENTRY_HIDDEN);
-    Tcl_SetObjResult(interp, Tcl_NewBooleanObj(bool));
+    boolValue = (entryPtr->flags & ENTRY_HIDDEN);
+    Tcl_SetObjResult(interp, Tcl_NewBooleanObj(boolValue));
     return TCL_OK;
 }
 
@@ -2974,13 +2974,13 @@ EntryIsLeafOp(tvPtr, interp, objc, objv)
     Tcl_Obj *CONST *objv;
 {
     TreeViewEntry *entryPtr;
-    int bool;
+    int boolValue;
 
     if (Blt_TreeViewGetEntry(tvPtr, objv[3], &entryPtr) != TCL_OK) {
 	return TCL_ERROR;
     }
-    bool = Blt_TreeViewIsLeaf(entryPtr);
-    Tcl_SetObjResult(interp, Tcl_NewBooleanObj(bool));
+    boolValue = Blt_TreeViewIsLeaf(entryPtr);
+    Tcl_SetObjResult(interp, Tcl_NewBooleanObj(boolValue));
     return TCL_OK;
 }
 
@@ -3001,13 +3001,13 @@ EntryIsOpenOp(tvPtr, interp, objc, objv)
     Tcl_Obj *CONST *objv;
 {
     TreeViewEntry *entryPtr;
-    int bool;
+    int boolValue;
 
     if (Blt_TreeViewGetEntry(tvPtr, objv[3], &entryPtr) != TCL_OK) {
 	return TCL_ERROR;
     }
-    bool = ((entryPtr->flags & ENTRY_CLOSED) == 0);
-    Tcl_SetObjResult(interp, Tcl_NewBooleanObj(bool));
+    boolValue = ((entryPtr->flags & ENTRY_CLOSED) == 0);
+    Tcl_SetObjResult(interp, Tcl_NewBooleanObj(boolValue));
     return TCL_OK;
 }
 
@@ -3626,7 +3626,7 @@ EntryOp(tvPtr, interp, objc, objv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (tvPtr, interp, objc, objv);
+    result = (*(int (*)(TreeView *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (tvPtr, interp, objc, objv);
     return result;
 }
 
@@ -6615,7 +6615,7 @@ SelectionIncludesOp(tvPtr, interp, objc, objv)
     Tcl_Obj *CONST *objv;
 {
     TreeViewEntry *entryPtr;
-    int bool;
+    int boolValue;
     TreeViewColumn *columnPtr;
     
     columnPtr = NULL;
@@ -6628,8 +6628,8 @@ SelectionIncludesOp(tvPtr, interp, objc, objv)
             return TCL_ERROR;
         }
     }
-    bool = Blt_TreeViewEntryIsSelected(tvPtr, entryPtr, columnPtr);
-    Tcl_SetObjResult(interp, Tcl_NewBooleanObj(bool));
+    boolValue = Blt_TreeViewEntryIsSelected(tvPtr, entryPtr, columnPtr);
+    Tcl_SetObjResult(interp, Tcl_NewBooleanObj(boolValue));
     return TCL_OK;
 }
 
@@ -6783,10 +6783,10 @@ SelectionPresentOp(tvPtr, interp, objc, objv)
     int objc;			/* Not used. */
     Tcl_Obj *CONST *objv;
 {
-    int bool;
+    int boolValue;
 
-    bool = (Blt_ChainGetLength(tvPtr->selChainPtr) > 0);
-    Tcl_SetObjResult(interp, Tcl_NewBooleanObj(bool));
+    boolValue = (Blt_ChainGetLength(tvPtr->selChainPtr) > 0);
+    Tcl_SetObjResult(interp, Tcl_NewBooleanObj(boolValue));
     return TCL_OK;
 }
 
@@ -6926,7 +6926,7 @@ SelectionOp(tvPtr, interp, objc, objv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (tvPtr, interp, objc, objv);
+    result = (*(int (*)(TreeView *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (tvPtr, interp, objc, objv);
     return result;
 }
 
@@ -7264,7 +7264,7 @@ TagOp(tvPtr, interp, objc, objv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc)(tvPtr, interp, objc, objv);
+    result = (*(int (*)(TreeView *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (tvPtr, interp, objc, objv);
     return result;
 }
 
@@ -7462,7 +7462,7 @@ Blt_TreeViewWidgetInstCmd(clientData, interp, objc, objv)
     }
     Blt_TreeViewChanged(tvPtr);
     Tcl_Preserve(tvPtr);
-    result = (*proc) (tvPtr, interp, objc, objv);
+    result = (*(int (*)(TreeView *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (tvPtr, interp, objc, objv);
     Tcl_Release(tvPtr);
     return result;
 }

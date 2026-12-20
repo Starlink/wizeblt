@@ -1061,13 +1061,13 @@ ObjToButton(
 	*flagsPtr &= ~BUTTON_MASK;
 	*flagsPtr |= BUTTON_AUTO;
     } else {
-	int bool;
+	int boolValue;
 
-	if (Tcl_GetBooleanFromObj(interp, objPtr, &bool) != TCL_OK) {
+	if (Tcl_GetBooleanFromObj(interp, objPtr, &boolValue) != TCL_OK) {
 	    return TCL_ERROR;
 	}
 	*flagsPtr &= ~BUTTON_MASK;
-	if (bool) {
+	if (boolValue) {
 	    *flagsPtr |= BUTTON_SHOW;
 	}
     }
@@ -1093,14 +1093,14 @@ ButtonToObj(
     char *widgRec,
     int offset)
 {
-    int bool;
+    int boolValue;
     unsigned int flags = *(int *)(widgRec + offset);
 
-    bool = (flags & BUTTON_MASK);
-    if (bool == BUTTON_AUTO) {
+    boolValue = (flags & BUTTON_MASK);
+    if (boolValue == BUTTON_AUTO) {
 	return Tcl_NewStringObj("auto", 4);
     } else {
-	return Tcl_NewBooleanObj(bool);
+	return Tcl_NewBooleanObj(boolValue);
     }
 }
 

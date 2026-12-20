@@ -218,6 +218,10 @@ typedef struct {
  *
  * ----------------------------------------------------------------------
  */
+/*
+ * Operations take different arguments in each command's table, so callers
+ * cast the Blt_Op to the prototype of that table's operations.
+ */
 typedef int (*Blt_Op) _ANSI_ARGS_(ANYARGS);
 
 /*

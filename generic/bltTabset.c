@@ -4806,7 +4806,7 @@ TabOp(setPtr, interp, argc, argv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (setPtr, interp, argc, argv);
+    result = (*(int (*)(Tabset *, Tcl_Interp *, int, char **))proc) (setPtr, interp, argc, argv);
     return result;
 }
 
@@ -4834,12 +4834,12 @@ PerforationActivateOp(setPtr, interp, argc, argv)
     int argc;
     char **argv;
 {
-    int bool;
+    int boolValue;
 
-    if (Tcl_GetBoolean(interp, argv[3], &bool) != TCL_OK) {
+    if (Tcl_GetBoolean(interp, argv[3], &boolValue) != TCL_OK) {
 	return TCL_ERROR;
     }
-    if (bool) {
+    if (boolValue) {
 	setPtr->flags |= PERFORATION_ACTIVE;
     } else {
 	setPtr->flags &= ~PERFORATION_ACTIVE;
@@ -4928,7 +4928,7 @@ PerforationOp(setPtr, interp, argc, argv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (setPtr, interp, argc, argv);
+    result = (*(int (*)(Tabset *, Tcl_Interp *, int, char **))proc) (setPtr, interp, argc, argv);
     return result;
 }
 
@@ -6756,7 +6756,7 @@ TabsetInstCmd(clientData, interp, argc, argv)
 	return TCL_ERROR;
     }
     Tcl_Preserve(setPtr);
-    result = (*proc) (setPtr, interp, argc, argv);
+    result = (*(int (*)(Tabset *, Tcl_Interp *, int, char **))proc) (setPtr, interp, argc, argv);
     Tcl_Release(setPtr);
     return result;
 }

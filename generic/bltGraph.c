@@ -1901,7 +1901,7 @@ Blt_GraphInstCmdProc(clientData, interp, argc, argv)
 	return TCL_ERROR;
     }
     Tcl_Preserve(graphPtr);
-    result = (*proc) (graphPtr, interp, argc, argv);
+    result = (*(int (*)(Graph *, Tcl_Interp *, int, char **))proc) (graphPtr, interp, argc, argv);
     Tcl_Release(graphPtr);
     return result;
 }

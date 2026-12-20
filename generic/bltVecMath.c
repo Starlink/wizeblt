@@ -45,9 +45,11 @@ typedef double (ScalarProc) _ANSI_ARGS_((VectorObject *vPtr));
 typedef double (Opt1Proc) _ANSI_ARGS_((VectorObject *vPtr, VectorObject *optPtr));
 
 /*
- * Built-in math functions:
+ * Built-in math functions.  Every function is called with the optional
+ * argument vector, which is NULL for functions that take none.
  */
-typedef int (GenericMathProc) _ANSI_ARGS_(ANYARGS);
+typedef int (GenericMathProc) _ANSI_ARGS_((ClientData clientData,
+	Tcl_Interp *interp, VectorObject *vPtr, VectorObject *optPtr));
 
 /*
  * MathFunction --
@@ -1971,12 +1973,13 @@ EvaluateExpression(interp, string, valuePtr, cvPtr)
  *----------------------------------------------------------------------
  */
 static int
-ComponentFunc(clientData, interp, vPtr)
+ComponentFunc(clientData, interp, vPtr, optPtr)
     ClientData clientData;	/* Contains address of procedure that
 				 * takes one double argument and
 				 * returns a double result. */
     Tcl_Interp *interp;
     VectorObject *vPtr;
+    VectorObject *optPtr;	/* Not used. */
 {
     ComponentProc *procPtr = (ComponentProc *) clientData;
     register int i;
@@ -2000,10 +2003,11 @@ ComponentFunc(clientData, interp, vPtr)
 }
 
 static int
-ScalarFunc(clientData, interp, vPtr)
+ScalarFunc(clientData, interp, vPtr, optPtr)
     ClientData clientData;
     Tcl_Interp *interp;
     VectorObject *vPtr;
+    VectorObject *optPtr;	/* Not used. */
 {
     double value;
     ScalarProc *procPtr = (ScalarProc *) clientData;
@@ -2023,10 +2027,11 @@ ScalarFunc(clientData, interp, vPtr)
 
 /*ARGSUSED*/
 static int
-VectorFunc(clientData, interp, vPtr)
+VectorFunc(clientData, interp, vPtr, optPtr)
     ClientData clientData;
     Tcl_Interp *interp;		/* Not used. */
     VectorObject *vPtr;
+    VectorObject *optPtr;	/* Not used. */
 {
     VectorProc *procPtr = (VectorProc *) clientData;
 

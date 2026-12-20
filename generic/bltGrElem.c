@@ -55,8 +55,10 @@ static int counter;
 
 #include "bltGrElem.h"
 
-extern Element *Blt_BarElement();
-extern Element *Blt_LineElement();
+extern Element *Blt_BarElement _ANSI_ARGS_((Graph *graphPtr, char *name,
+	Blt_Uid type));
+extern Element *Blt_LineElement _ANSI_ARGS_((Graph *graphPtr, char *name,
+	Blt_Uid classUid));
 
 static Blt_VectorChangedProc VectorChangedProc;
 
@@ -2199,7 +2201,7 @@ Blt_ElementOp(graphPtr, interp, argc, argv, type)
     if (proc == CreateOp) {
 	result = CreateOp(graphPtr, interp, argc, argv, type);
     } else {
-	result = (*proc) (graphPtr, interp, argc, argv);
+	result = (*(int (*)(Graph *, Tcl_Interp *, int, char **))proc) (graphPtr, interp, argc, argv);
     }
     return result;
 }

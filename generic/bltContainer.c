@@ -1703,7 +1703,7 @@ ContainerInstCmd(clientData, interp, argc, argv)
 	return TCL_ERROR;
     }
     Tcl_Preserve(cntrPtr);
-    result = (*proc)(cntrPtr, interp, argc, argv);
+    result = (*(int (*)(Container *, Tcl_Interp *, int, char **))proc) (cntrPtr, interp, argc, argv);
     Tcl_Release(cntrPtr);
     return result;
 }

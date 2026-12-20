@@ -1331,16 +1331,16 @@ DoConfig(interp, tkwin, specPtr, objPtr, widgRec)
 
 	case BLT_CONFIG_BITFLAG: 
 	    {
-		int bool;
+		int boolValue;
 		unsigned int flag;
 
 		
-		if (Tcl_GetBooleanFromObj(interp, objPtr, &bool) != TCL_OK) {
+		if (Tcl_GetBooleanFromObj(interp, objPtr, &boolValue) != TCL_OK) {
 		    return TCL_ERROR;
 		}
 		flag = (uintptr_t)specPtr->customPtr;
 		*(int *)ptr &= ~flag;
-		if (bool) {
+		if (boolValue) {
 		    *(int *)ptr |= flag;
 		}
 	    }

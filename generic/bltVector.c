@@ -1531,7 +1531,7 @@ VectorCreate2(clientData, interp, argStart, argc, argv)
 		cmdName = argv[i];
 	    } else if ((length > 1) &&
 		(strncmp(argv[i], "-watchunset", length) == 0)) {
-		int bool;
+		int boolValue;
 
 		if ((i + 1) == argc) {
 		    Tcl_AppendResult(interp, "no value name supplied with \"",
@@ -1539,12 +1539,12 @@ VectorCreate2(clientData, interp, argStart, argc, argv)
 		    goto error;
 		}
 		i++;
-		if (Tcl_GetBoolean(interp, argv[i], &bool) != TCL_OK) {
+		if (Tcl_GetBoolean(interp, argv[i], &boolValue) != TCL_OK) {
 		    goto error;
 		}
-		freeOnUnset = bool;
+		freeOnUnset = boolValue;
 	    } else if ((length > 1) && (strncmp(argv[i], "-flush", length) == 0)) {
-		int bool;
+		int boolValue;
 
 		if ((i + 1) == argc) {
 		    Tcl_AppendResult(interp, "no value name supplied with \"",
@@ -1552,10 +1552,10 @@ VectorCreate2(clientData, interp, argStart, argc, argv)
 		    goto error;
 		}
 		i++;
-		if (Tcl_GetBoolean(interp, argv[i], &bool) != TCL_OK) {
+		if (Tcl_GetBoolean(interp, argv[i], &boolValue) != TCL_OK) {
 		    goto error;
 		}
-		flush = bool;
+		flush = boolValue;
 	    } else if ((length > 1) && (argv[i][1] == '-') &&
 		(argv[i][2] == '\0')) {
 		inspectFlags = FALSE;	/* Allow vector names to start with - */
@@ -1719,7 +1719,7 @@ Blt_Op proc;
         argv[i] = Tcl_GetString(objv[i]);
     }
     argv[objc] = 0;
-    result = (*proc)(clientData, interp, objc, argv);
+    result = (*(int (*)(ClientData, Tcl_Interp *, int, char **))proc) (clientData, interp, objc, (char **)argv);
     ckfree((char*) argv);
     return result;
 }
@@ -2120,7 +2120,7 @@ VectorObjCmd(clientData, interp, objc, objv)
     if (proc == NULL) {
         return TCL_ERROR;
     }
-    return (*proc) (clientData, interp, objc, objv);
+    return (*(int (*)(ClientData, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (clientData, interp, objc, objv);
 }
 
 #endif

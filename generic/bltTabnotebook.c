@@ -3871,7 +3871,7 @@ TabOp(nbPtr, interp, argc, argv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (nbPtr, interp, argc, argv);
+    result = (*(int (*)(Notebook *, Tcl_Interp *, int, char **))proc) (nbPtr, interp, argc, argv);
     return result;
 }
 
@@ -3898,12 +3898,12 @@ PerforationActivateOp(nbPtr, interp, argc, argv)
     int argc;
     char **argv;
 {
-    int bool;
+    int boolValue;
 
-    if (Tcl_GetBoolean(interp, argv[3], &bool) != TCL_OK) {
+    if (Tcl_GetBoolean(interp, argv[3], &boolValue) != TCL_OK) {
 	return TCL_ERROR;
     }
-    if (bool) {
+    if (boolValue) {
 	nbPtr->flags |= PERFORATION_ACTIVE;
     } else {
 	nbPtr->flags &= ~PERFORATION_ACTIVE;
@@ -3992,7 +3992,7 @@ PerforationOp(nbPtr, interp, argc, argv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (nbPtr, interp, argc, argv);
+    result = (*(int (*)(Notebook *, Tcl_Interp *, int, char **))proc) (nbPtr, interp, argc, argv);
     return result;
 }
 
@@ -5614,7 +5614,7 @@ NotebookInstCmd(clientData, interp, argc, argv)
 	return TCL_ERROR;
     }
     Tcl_Preserve(nbPtr);
-    result = (*proc) (nbPtr, interp, argc, argv);
+    result = (*(int (*)(Notebook *, Tcl_Interp *, int, char **))proc) (nbPtr, interp, argc, argv);
     Tcl_Release(nbPtr);
     return result;
 }

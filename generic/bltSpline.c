@@ -970,7 +970,8 @@ SplineCmd(clientData, interp, argc, argv)
 	intpPts[i].x = xArr[i];
 	intpPts[i].y = yArr[i];
     }
-    if (!(*proc) (origPts, nOrigPts, intpPts, nIntpPts)) {
+    if (!(*(int (*)(Point2D *, int, Point2D *, int))proc) (origPts, nOrigPts,
+	    intpPts, nIntpPts)) {
 	Tcl_AppendResult(interp, "error generating spline for \"", 
 		Blt_NameOfVector(splY), "\"", (char *)NULL);
 	Blt_Free(origPts);

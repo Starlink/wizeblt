@@ -5555,7 +5555,7 @@ ButtonOp(hboxPtr, interp, argc, argv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (hboxPtr, interp, argc, argv);
+    result = (*(int (*)(Hierbox *, Tcl_Interp *, int, char **))proc) (hboxPtr, interp, argc, argv);
     return result;
 }
 
@@ -6531,7 +6531,7 @@ EntryOp(hboxPtr, interp, argc, argv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (hboxPtr, interp, argc, argv);
+    result = (*(int (*)(Hierbox *, Tcl_Interp *, int, char **))proc) (hboxPtr, interp, argc, argv);
     return result;
 }
 
@@ -7978,10 +7978,10 @@ IncludesOpOp(hboxPtr, interp, argc, argv)
 	return TCL_ERROR;
     }
     if (treePtr != NULL) {
-	int bool;
+	int boolValue;
 
-	bool = IsSelected(hboxPtr, treePtr);
-	Blt_SetBooleanResult(interp, bool);
+	boolValue = IsSelected(hboxPtr, treePtr);
+	Blt_SetBooleanResult(interp, boolValue);
     }
     return TCL_OK;
 }
@@ -8069,10 +8069,10 @@ PresentOpOp(hboxPtr, interp, argc, argv)
     int argc;			/* Not used. */
     char **argv;
 {
-    int bool;
+    int boolValue;
 
-    bool = (Blt_ChainGetLength(&(hboxPtr->selectChain)) > 0);
-    Blt_SetBooleanResult(interp, bool);
+    boolValue = (Blt_ChainGetLength(&(hboxPtr->selectChain)) > 0);
+    Blt_SetBooleanResult(interp, boolValue);
     return TCL_OK;
 }
 
@@ -8197,7 +8197,7 @@ SelectionOp(hboxPtr, interp, argc, argv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (hboxPtr, interp, argc, argv);
+    result = (*(int (*)(Hierbox *, Tcl_Interp *, int, char **))proc) (hboxPtr, interp, argc, argv);
     return result;
 }
 
@@ -8421,7 +8421,7 @@ HierboxInstCmd(clientData, interp, argc, argv)
 	return TCL_ERROR;
     }
     Tcl_Preserve(hboxPtr);
-    result = (*proc) (hboxPtr, interp, argc, argv);
+    result = (*(int (*)(Hierbox *, Tcl_Interp *, int, char **))proc) (hboxPtr, interp, argc, argv);
     Tcl_Release(hboxPtr);
     return result;
 }

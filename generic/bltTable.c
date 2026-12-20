@@ -706,13 +706,13 @@ StringToControl(clientData, interp, tkwin, string, widgRec, offset)
 {
     double *controlPtr = (double *)(widgRec + offset);
     unsigned int length;
-    int bool;
+    int boolValue;
     char c;
 
     c = string[0];
     length = strlen(string);
-    if (Tcl_GetBoolean(NULL, string, &bool) == TCL_OK) {
-	*controlPtr = bool;
+    if (Tcl_GetBoolean(NULL, string, &boolValue) == TCL_OK) {
+	*controlPtr = boolValue;
 	return TCL_OK;
     }
     if ((c == 'n') && (length > 1) &&
@@ -4870,7 +4870,7 @@ TableCmd(clientData, interp, argc, argv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (dataPtr, interp, argc, argv);
+    result = (*(int (*)(TableInterpData *, Tcl_Interp *, int, char **))proc) (dataPtr, interp, argc, argv);
     return result;
 }
 

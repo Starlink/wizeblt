@@ -2568,7 +2568,7 @@ ImageOp(clientData, interp, argc, argv)
 	return TCL_ERROR;
     }
     clientData = (ClientData)Tk_MainWindow(interp);
-    result = (*proc) (clientData, interp, argc - 1, argv + 1);
+    result = (*(int (*)(ClientData, Tcl_Interp *, int, char **))proc) (clientData, interp, argc - 1, argv + 1);
     return result;
 }
 
@@ -2612,7 +2612,7 @@ WinopCmd(clientData, interp, argc, argv)
 	return TCL_ERROR;
     }
     clientData = (ClientData)Tk_MainWindow(interp);
-    result = (*proc) (clientData, interp, argc, argv);
+    result = (*(int (*)(ClientData, Tcl_Interp *, int, char **))proc) (clientData, interp, argc, argv);
     return result;
 }
 

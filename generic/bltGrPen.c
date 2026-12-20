@@ -702,5 +702,5 @@ Blt_PenOp(graphPtr, interp, argc, argv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    return (*proc) (interp, graphPtr, argc, argv);
+    return (*(int (*)(Tcl_Interp *, Graph *, int, char **))proc) (interp, graphPtr, argc, argv);
 }

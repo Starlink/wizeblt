@@ -229,7 +229,7 @@ CutbufferCmd(clientData, interp, argc, argv)
 	return TCL_ERROR;
     }
     tkwin = Tk_MainWindow(interp);
-    result = (*proc) (interp, tkwin, argc, argv);
+    result = (*(int (*)(Tcl_Interp *, Tk_Window, int, char **))proc) (interp, tkwin, argc, argv);
     return result;
 }
 

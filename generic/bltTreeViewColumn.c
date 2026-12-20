@@ -2754,7 +2754,7 @@ ColumnResizeOp(tvPtr, interp, objc, objv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (tvPtr, interp, objc, objv);
+    result = (*(int (*)(TreeView *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (tvPtr, interp, objc, objv);
     return result;
 }
 
@@ -2807,7 +2807,7 @@ Blt_TreeViewColumnOp(tvPtr, interp, objc, objv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (tvPtr, interp, objc, objv);
+    result = (*(int (*)(TreeView *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (tvPtr, interp, objc, objv);
     return result;
 }
 
@@ -3057,18 +3057,18 @@ SortAutoOp(tvPtr, interp, objc, objv)
 {
 
     if (objc == 4) {
-	int bool;
+	int boolValue;
 	int isAuto;
 
 	isAuto = ((tvPtr->flags & TV_SORT_AUTO) != 0);
-	if (Tcl_GetBooleanFromObj(interp, objv[3], &bool) != TCL_OK) {
+	if (Tcl_GetBooleanFromObj(interp, objv[3], &boolValue) != TCL_OK) {
 	    return TCL_ERROR;
 	}
-	if (isAuto != bool) {
+	if (isAuto != boolValue) {
 	    tvPtr->flags |= (TV_LAYOUT | TV_DIRTY | TV_RESORT);
 	    Blt_TreeViewEventuallyRedraw(tvPtr);
 	}
-	if (bool) {
+	if (boolValue) {
 	    tvPtr->flags |= TV_SORT_AUTO;
 	} else {
 	    tvPtr->flags &= ~TV_SORT_AUTO;
@@ -3247,7 +3247,7 @@ Blt_TreeViewSortOp(tvPtr, interp, objc, objv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (tvPtr, interp, objc, objv);
+    result = (*(int (*)(TreeView *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (tvPtr, interp, objc, objv);
     return result;
 }
 

@@ -1301,7 +1301,7 @@ BitmapCmd(clientData, interp, argc, argv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (clientData, interp, argc, argv);
+    result = (*(int (*)(ClientData, Tcl_Interp *, int, char **))proc) (clientData, interp, argc, argv);
     return result;
 }
 

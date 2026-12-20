@@ -1453,7 +1453,7 @@ Blt_LegendOp(graphPtr, interp, argc, argv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (graphPtr, interp, argc, argv);
+    result = (*(int (*)(Graph *, Tcl_Interp *, int, char **))proc) (graphPtr, interp, argc, argv);
     return result;
 }
 

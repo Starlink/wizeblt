@@ -3895,21 +3895,21 @@ ExistsOp(
     Tcl_Obj *CONST *objv)
 {
     Blt_TreeNode node;
-    int bool;
+    int boolValue;
     
-    bool = TRUE;
+    boolValue = TRUE;
     if (GetNode(cmdPtr, objv[2], &node) != TCL_OK) {
-	bool = FALSE;
+	boolValue = FALSE;
     } else if (objc == 4) { 
 	char *string;
 	
 	string = Tcl_GetString(objv[3]);
 	if (!Blt_TreeValueExists(cmdPtr->tree, node, 
 			     string)) {
-	    bool = FALSE;
+	    boolValue = FALSE;
 	}
     } 
-    Tcl_SetObjResult(interp, Tcl_NewBooleanObj(bool));
+    Tcl_SetObjResult(interp, Tcl_NewBooleanObj(boolValue));
     return TCL_OK;
 }
 
@@ -4831,14 +4831,14 @@ IsAncestorOp(
     Tcl_Obj *CONST *objv)
 {
     Blt_TreeNode node1, node2;
-    int bool;
+    int boolValue;
 
     if ((GetNode(cmdPtr, objv[3], &node1) != TCL_OK) ||
 	(GetNode(cmdPtr, objv[4], &node2) != TCL_OK)) {
 	return TCL_ERROR;
     }
-    bool = Blt_TreeIsAncestor(node1, node2);
-    Tcl_SetIntObj(Tcl_GetObjResult(interp), bool);
+    boolValue = Blt_TreeIsAncestor(node1, node2);
+    Tcl_SetIntObj(Tcl_GetObjResult(interp), boolValue);
     return TCL_OK;
 }
 
@@ -4858,14 +4858,14 @@ IsBeforeOp(
     Tcl_Obj *CONST *objv)
 {
     Blt_TreeNode node1, node2;
-    int bool;
+    int boolValue;
 
     if ((GetNode(cmdPtr, objv[3], &node1) != TCL_OK) ||
 	(GetNode(cmdPtr, objv[4], &node2) != TCL_OK)) {
 	return TCL_ERROR;
     }
-    bool = Blt_TreeIsBefore(node1, node2);
-    Tcl_SetIntObj(Tcl_GetObjResult(interp), bool);
+    boolValue = Blt_TreeIsBefore(node1, node2);
+    Tcl_SetIntObj(Tcl_GetObjResult(interp), boolValue);
     return TCL_OK;
 }
 
@@ -4909,13 +4909,13 @@ IsRootOp(
     Tcl_Obj *CONST *objv)
 {
     Blt_TreeNode node;
-    int bool;
+    int boolValue;
 
     if (GetNode(cmdPtr, objv[3], &node) != TCL_OK) {
 	return TCL_ERROR;
     }
-    bool = (node == Blt_TreeRootNode(cmdPtr->tree));
-    Tcl_SetIntObj(Tcl_GetObjResult(interp), bool);
+    boolValue = (node == Blt_TreeRootNode(cmdPtr->tree));
+    Tcl_SetIntObj(Tcl_GetObjResult(interp), boolValue);
     return TCL_OK;
 }
 
@@ -4950,7 +4950,7 @@ IsOp(
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (cmdPtr, interp, objc, objv);
+    result = (*(int (*)(TreeCmd *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (cmdPtr, interp, objc, objv);
     return result;
 }
 
@@ -5566,7 +5566,7 @@ NotifyOp(
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (cmdPtr, interp, objc, objv);
+    result = (*(int (*)(TreeCmd *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (cmdPtr, interp, objc, objv);
     return result;
 }
 
@@ -7474,7 +7474,7 @@ TagOp(
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (cmdPtr, interp, objc, objv);
+    result = (*(int (*)(TreeCmd *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (cmdPtr, interp, objc, objv);
     return result;
 }
 
@@ -7693,7 +7693,7 @@ TraceOp(
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (cmdPtr, interp, objc, objv);
+    result = (*(int (*)(TreeCmd *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (cmdPtr, interp, objc, objv);
     return result;
 }
 
@@ -9648,7 +9648,7 @@ TreeInstObjCmd(
 	return TCL_ERROR;
     }
     Tcl_Preserve(cmdPtr);
-    result = (*proc) (cmdPtr, interp, objc, objv);
+    result = (*(int (*)(TreeCmd *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (cmdPtr, interp, objc, objv);
     Tcl_Release(cmdPtr);
     return result;
 }
@@ -10072,7 +10072,7 @@ TreeObjCmd(
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    return (*proc) (clientData, interp, objc, objv);
+    return (*(int (*)(ClientData, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (clientData, interp, objc, objv);
 }
 
 /*

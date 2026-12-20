@@ -516,5 +516,5 @@ Blt_GridOp(graphPtr, interp, argc, argv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    return (*proc) (graphPtr, interp, argc, argv);
+    return (*(int (*)(Graph *, Tcl_Interp *, int, char **))proc) (graphPtr, interp, argc, argv);
 }

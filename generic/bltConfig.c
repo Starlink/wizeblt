@@ -444,12 +444,12 @@ Blt_StringToFlag(clientData, interp, tkwin, string, widgRec, offset)
 {
     unsigned int mask = (uintptr_t)clientData;	/* Bit to be tested */
     int *flagPtr = (int *)(widgRec + offset);
-    int bool;
+    int boolValue;
 
-    if (Tcl_GetBoolean(interp, string, &bool) != TCL_OK) {
+    if (Tcl_GetBoolean(interp, string, &boolValue) != TCL_OK) {
 	return TCL_ERROR;
     }
-    if (bool) {
+    if (boolValue) {
 	*flagPtr |= mask;
     } else {
 	*flagPtr &= ~mask;
@@ -479,9 +479,9 @@ Blt_FlagToString(clientData, tkwin, widgRec, offset, freeProcPtr)
     Tcl_FreeProc **freeProcPtr;	/* Not Used. */
 {
     unsigned int mask = (uintptr_t)clientData;	/* Bit to be tested */
-    unsigned int bool = *(unsigned int *)(widgRec + offset);
+    unsigned int boolValue = *(unsigned int *)(widgRec + offset);
 
-    return (bool & mask) ? "1" : "0";
+    return (boolValue & mask) ? "1" : "0";
 }
 
 

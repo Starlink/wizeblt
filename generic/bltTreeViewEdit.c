@@ -1639,10 +1639,10 @@ SelectionPresentOp(tbPtr, interp, objc, objv)
     int objc;			/* Not used. */
     Tcl_Obj *CONST *objv;	/* Not used. */
 {
-    int bool;
+    int boolValue;
 
-    bool = (tbPtr->selFirst != -1);
-    Tcl_SetObjResult(interp, Tcl_NewBooleanObj(bool));
+    boolValue = (tbPtr->selFirst != -1);
+    Tcl_SetObjResult(interp, Tcl_NewBooleanObj(boolValue));
     return TCL_OK;
 }
 
@@ -1727,7 +1727,7 @@ SelectionOp(tbPtr, interp, objc, objv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (tbPtr, interp, objc, objv);
+    result = (*(int (*)(Textbox *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (tbPtr, interp, objc, objv);
     return result;
 }
 
@@ -1773,7 +1773,7 @@ TextboxCmd(clientData, interp, objc, objv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc) (tbPtr, interp, objc, objv);
+    result = (*(int (*)(Textbox *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (tbPtr, interp, objc, objv);
     return result;
 }
 

@@ -4445,7 +4445,7 @@ TextWidgetCmd(clientData, interp, argc, argv)
 	return TCL_ERROR;
     }
     Tcl_Preserve(htPtr);
-    result = (*proc) (htPtr, interp, argc, argv);
+    result = (*(int (*)(HText *, Tcl_Interp *, int, char **))proc) (htPtr, interp, argc, argv);
     Tcl_Release(htPtr);
     return result;
 }

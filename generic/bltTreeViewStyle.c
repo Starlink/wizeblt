@@ -1599,7 +1599,7 @@ DrawCheckBox(tvPtr, drawable, entryPtr, valuePtr, stylePtr, icon, x, y)
     int iconX, iconY, iconWidth, iconHeight;
     int textX, textY, textHeight;
     int gap, columnWidth, ttlWidth;
-    int bool;
+    int boolValue;
     /* int borderWidth, relief; */
     TextLayout *textPtr;
     int boxX, boxY, boxWidth, boxHeight;
@@ -1656,8 +1656,8 @@ DrawCheckBox(tvPtr, drawable, entryPtr, valuePtr, stylePtr, icon, x, y)
         }
     }
 
-    bool = (strcmp(valuePtr->string, cbPtr->onValue) == 0);
-    textPtr = (bool) ? cbPtr->onPtr : cbPtr->offPtr;
+    boolValue = (strcmp(valuePtr->string, cbPtr->onValue) == 0);
+    textPtr = (boolValue) ? cbPtr->onPtr : cbPtr->offPtr;
 
     cbPtr->boxW = cbPtr->boxH = 0;
     cbPtr->boxX = boxX = x + stylePtr->gap;
@@ -1665,7 +1665,7 @@ DrawCheckBox(tvPtr, drawable, entryPtr, valuePtr, stylePtr, icon, x, y)
 
     if (cbPtr->icons != NULL) {
         TreeViewIcon mIcon;
-        mIcon = cbPtr->icons[bool];
+        mIcon = cbPtr->icons[boolValue];
         if (mIcon) {
             int mwid = TreeViewIconWidth(mIcon);
             int mhig = TreeViewIconHeight(mIcon);
@@ -1713,7 +1713,7 @@ DrawCheckBox(tvPtr, drawable, entryPtr, valuePtr, stylePtr, icon, x, y)
             XDrawRectangle(tvPtr->display, drawable, cbPtr->boxGC, boxX, boxY, 
                 boxWidth, boxHeight);
     
-            if (bool) {
+            if (boolValue) {
                 int midX, midY;
                 int i;
     
@@ -4357,7 +4357,7 @@ StyleHighlightOp(tvPtr, interp, objc, objv)
     Tcl_Obj *CONST *objv;
 {
     TreeViewStyle *stylePtr;
-    int bool, oldBool;
+    int boolValue, oldBool;
 
     stylePtr = GetStyle(interp, tvPtr, Tcl_GetString(objv[3]));
     if (stylePtr == NULL) {
@@ -4368,11 +4368,11 @@ StyleHighlightOp(tvPtr, interp, objc, objv)
         Tcl_SetObjResult(interp, Tcl_NewIntObj(oldBool));
         return TCL_OK;
     }
-    if (Tcl_GetBooleanFromObj(interp, objv[4], &bool) != TCL_OK) {
+    if (Tcl_GetBooleanFromObj(interp, objv[4], &boolValue) != TCL_OK) {
 	return TCL_ERROR;
     }
-    if (oldBool != bool) {
-	if (bool) {
+    if (oldBool != boolValue) {
+	if (boolValue) {
 	    stylePtr->flags |= STYLE_HIGHLIGHT;
 	} else {
 	    stylePtr->flags &= ~STYLE_HIGHLIGHT;
@@ -5028,7 +5028,7 @@ Blt_TreeViewStyleOp(tvPtr, interp, objc, objv)
     if (proc == NULL) {
 	return TCL_ERROR;
     }
-    result = (*proc)(tvPtr, interp, objc, objv);
+    result = (*(int (*)(TreeView *, Tcl_Interp *, int, Tcl_Obj *CONST *))proc) (tvPtr, interp, objc, objv);
     return result;
 }
 #endif /* NO_TREEVIEW */
